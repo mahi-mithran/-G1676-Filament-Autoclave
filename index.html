@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filament Autoclave</title>
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-theme="amber" data-scene="menu">
+<header id="hud" aria-label="Status">
+  <div class="cell"><span class="lbl">Level</span><b id="hudLevel">1 / 6</b></div>
+  <div class="cell"><span class="lbl">Score</span><b id="hudScore">0</b></div>
+  <div class="cell"><span class="lbl">Glass</span><b id="hudHealth" aria-label="Glass integrity">◆◆◆</b></div>
+  <div class="cell"><span class="lbl">Moves left</span><b id="hudMoves">0</b></div>
+  <div class="cell"><span class="lbl">Sterilized</span><b id="hudTrays">0 / 0 trays</b></div>
+  <div class="cell wide"><span class="lbl" id="hudName"></span></div>
+  <div class="cell btns">
+    <button data-action="pause" aria-label="Pause">Pause</button>
+    <button data-action="reset" aria-label="Reset level">Reset level</button>
+    <button data-action="restart" aria-label="Restart game">Restart</button>
+    <button data-action="menu" aria-label="Return to menu">Menu</button>
+  </div>
+</header>
+
+<main id="stage">
+  <canvas id="board" aria-label="Autoclave board. Use arrow keys and Space to cycle valves." tabindex="-1"></canvas>
+  <p id="objective" aria-live="polite"></p>
+</main>
+
+<nav id="touch" aria-label="Touch controls">
+  <div class="pad">
+    <button data-action="move" data-dx="0" data-dy="-1" aria-label="Cursor up">▲</button>
+    <button data-action="move" data-dx="-1" data-dy="0" aria-label="Cursor left">◀</button>
+    <button data-action="move" data-dx="1" data-dy="0" aria-label="Cursor right">▶</button>
+    <button data-action="move" data-dx="0" data-dy="1" aria-label="Cursor down">▼</button>
+  </div>
+  <button class="big" data-action="cycle">Cycle valve</button>
+</nav>
+
+<section id="menu" class="overlay" aria-labelledby="menuTitle">
+  <div class="panel">
+    <h1 id="menuTitle">Filament Autoclave</h1>
+    <p class="lead">Turn the brass valves, hold each tray inside its pressure band until the tungsten glows white, and keep the glass anodes from cracking. Every turn costs a move. Landing exactly on the white tick gives one back.</p>
+    <button class="primary" data-action="start">Start</button>
+    <div class="controls">
+      <h2>Controls</h2>
+      <dl>
+        <dt>Arrows / WASD</dt><dd>Move the valve cursor</dd>
+        <dt>Space / Enter</dt><dd>Cycle the selected valve</dd>
+        <dt>Click or tap a valve</dt><dd>Select and cycle it</dd>
+        <dt>R</dt><dd>Reset the level</dd>
+        <dt>Esc</dt><dd>Pause or resume</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="pause" class="overlay" aria-labelledby="pauseTitle" hidden>
+  <div class="panel"><h2 id="pauseTitle">Paused</h2><p>Heat, sterilize bars and steam are frozen.</p>
+    <button class="primary" data-action="resume">Resume</button>
+    <button data-action="reset">Reset level</button><button data-action="menu">Menu</button></div>
+</section>
+
+<section id="levelDone" class="overlay" aria-labelledby="doneTitle" hidden>
+  <div class="panel"><h2 id="doneTitle">Sterilized</h2><p id="doneBonus"></p><p>Score <b id="doneScore">0</b></p>
+    <button class="primary" data-action="continue">Continue</button></div>
+</section>
+
+<section id="over" class="overlay" aria-labelledby="overTitle" hidden>
+  <div class="panel"><h2 id="overTitle">Cycle failed</h2><p id="overReason"></p><p>Score <b id="overScore">0</b></p>
+    <button class="primary" data-action="reset">Reset level</button><button data-action="restart">Restart game</button><button data-action="menu">Menu</button></div>
+</section>
+
+<section id="win" class="overlay" aria-labelledby="winTitle" hidden>
+  <div class="panel"><h1 id="winTitle">Every tray sterile</h1><p class="lead">The white-hot core is sealed, clean and glowing. The laboratory is yours.</p><p>Final score <b id="winScore">0</b></p>
+    <button class="primary" data-action="restart">Play again</button><button data-action="menu">Menu</button></div>
+</section>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
